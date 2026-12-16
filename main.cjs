@@ -35,17 +35,41 @@ else app.whenReady().then(()=>{
  app.dock?.setIcon(path.join(__dirname,'Flux.png'))
  const folders=['/Applications',path.join(app.getPath('home'),'Applications'),'/System/Applications','/System/Applications/Utilities','/System/Library/CoreServices']
  ipcMain.handle('app-icon',async(_,name)=>{
- if(process.platform!=='darwin'||typeof name!=='string'||!name||name.includes('/')||name.includes('\0'))return null
- const dir=folders.find(folder=>fs.existsSync(path.join(folder,name+'.app')))
- if(!dir)return null
- const bundle=path.join(dir,name+'.app','Contents')
+ if(typeof name!=='string'||!name||name.includes('/')||name.includes('\0'))return null
+ const key=name.replace(/（域名推断）$/,'').replace(/^agy\.\d+\.old$/,'agy')
+ const bundleName=key==='agy'?'Antigravity':key==='EgoUpdater'?'ego lite':key
+ if(process.platform==='darwin'){
+  const img=await macIcon(bundleName)
+  if(img)return img
+ }
+ const file=new Map([['ChatGPT','openai.png'],['OpenAI','openai.png'],['Cursor','cursor.png'],
+  ['Grok','grok.png'],['Google AI','gemini-color.png'],['agy','antigravity-color.png'],['rustup','rust.svg']]).get(key)
+ if(!file)return null
+ const raw=await fs.promises.readFile(path.join(__dirname,'icons',file))
+ const type=file.endsWith('.svg')?'svg+xml':'png'
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128"><rect width="128" height="128" rx="28" fill="white"/><image x="14" y="14" width="100" height="100" href="data:image/${type};base64,${raw.toString('base64')}"/></svg>`
+ return 'data:image/svg+xml;base64,'+Buffer.from(svg).toString('base64')
+ })
+ async function macIcon(name){
+ let dir=folders.find(folder=>fs.existsSync(path.join(folder,name+'.app')))
+ if(!dir&&name==='Google Chrome for Testing'){
+  const root=path.join(app.getPath('home'),'Library/Caches/ms-playwright')
+  const builds=await fs.promises.readdir(root).catch(()=>[])
+  dir=builds.filter(x=>/^chromium-\d+$/.test(x)).sort((a,b)=>b.localeCompare(a,'en',{numeric:true}))
+   .map(x=>path.join(root,x,'chrome-mac-'+process.arch)).find(x=>fs.existsSync(path.join(x,name+'.app')))
+ }
+ if(!dir&&name!=='helpd')return null
+ const bundle=dir&&path.join(dir,name+'.app','Contents')
  const {promisify}=require('node:util')
  const exec=promisify(require('node:child_process').execFile)
  try{
+ let icon='/System/Library/CoreServices/CoreTypes.bundle/Contents/Resources/HelpIcon.icns'
+ if(bundle){
  const {stdout}=await exec('/usr/bin/plutil',['-extract','CFBundleIconFile','raw','-o','-',path.join(bundle,'Info.plist')])
  const file=path.basename(stdout.trim())
  if(!file)return null
- const icon=path.join(bundle,'Resources',file.endsWith('.icns')?file:file+'.icns')
+ icon=path.join(bundle,'Resources',file.endsWith('.icns')?file:file+'.icns')
+ }
  const raw=await fs.promises.readFile(icon)
  // ICNS stores multiple representations. Pick the embedded PNG nearest 128px.
  let best=null,gap=Infinity
@@ -61,7 +85,7 @@ else app.whenReady().then(()=>{
  }
  return best?'data:image/png;base64,'+best.toString('base64'):null
  }catch{return null}
- })
+ }
  const win=new BrowserWindow({width:1360,height:940,icon:path.join(__dirname,"Flux.png"),autoHideMenuBar:true,minWidth:850,minHeight:600,backgroundColor:'#faf9f5',webPreferences:{preload:path.join(__dirname,'preload.cjs'),sandbox:true,contextIsolation:true,nodeIntegration:false}})
  app.on('second-instance',()=>{win.restore();win.focus()})
  win.webContents.setWindowOpenHandler(()=>({action:'deny'}))

@@ -34,6 +34,7 @@ with tempfile.TemporaryDirectory() as tmp:
     (resources/'default_app.asar').unlink()
     app = resources/'app'
     app.mkdir()
+    shutil.copytree('icons',app/'icons',ignore=shutil.ignore_patterns('.*'))
     for name in 'app.js flux_meter.wasm index.html main.cjs attribution.cjs preload.cjs package.json Flux.png style.css fusion.css themes.css LICENSE'.split():
         shutil.copy(name,app)
     if mac:
