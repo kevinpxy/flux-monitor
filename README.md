@@ -2,7 +2,7 @@
   <img src="./docs/icon.png" alt="Flux" width="104">
   <h1>Flux</h1>
   <p>按应用和小时查看 Clash / Mihomo 代理流量，追踪峰值时段的目标域名。</p>
-  <img alt="版本" src="https://img.shields.io/badge/版本-0.2.0-ca4b26">
+  <img alt="版本" src="https://img.shields.io/badge/版本-0.2.1-ca4b26">
   <img alt="平台" src="https://img.shields.io/badge/平台-macOS%20%7C%20Windows-398d7b">
   <img alt="计量" src="https://img.shields.io/badge/Rust-WebAssembly-ca4b26">
   <img alt="协议" src="https://img.shields.io/badge/License-MIT-398d7b">
@@ -19,10 +19,10 @@
 
 | 系统 | 下载 | 使用方法 |
 | --- | --- | --- |
-| macOS · Apple Silicon | [Flux-macOS-arm64.zip](https://github.com/kevinpxy/flux-monitor/releases/download/v0.2.0/Flux-macOS-arm64.zip) | 解压，将 Flux.app 拖到「应用程序」后启动。已在 Apple Silicon 上验证。 |
-| Windows · x64 | [Flux-Windows-x64.zip](https://github.com/kevinpxy/flux-monitor/releases/download/v0.2.0/Flux-Windows-x64.zip) | 完整解压后打开 Flux.exe。已做跨平台打包和路径单测，尚未在 Windows 实机验证。 |
+| macOS · Apple Silicon | [Flux-macOS-arm64.zip](https://github.com/kevinpxy/flux-monitor/releases/download/v0.2.1/Flux-macOS-arm64.zip) | 解压，将 Flux.app 拖到「应用程序」后启动。已在 Apple Silicon 上验证。 |
+| Windows · x64 | [Flux-Windows-x64.zip](https://github.com/kevinpxy/flux-monitor/releases/download/v0.2.1/Flux-Windows-x64.zip) | 完整解压后打开 Flux.exe。已做跨平台打包和路径单测，尚未在 Windows 实机验证。 |
 
-[全部版本](https://github.com/kevinpxy/flux-monitor/releases) · [SHA-256 校验清单](https://github.com/kevinpxy/flux-monitor/releases/download/v0.2.0/SHA256SUMS.txt)
+[全部版本](https://github.com/kevinpxy/flux-monitor/releases) · [SHA-256 校验清单](https://github.com/kevinpxy/flux-monitor/releases/download/v0.2.1/SHA256SUMS.txt)
 
 macOS 版为本地签名，未经 Apple 公证。请先用 `shasum -a 256 Flux-macOS-arm64.zip` 对照校验清单。确认来源可信后，如系统拦截未识别开发者，在「系统设置 → 隐私与安全性」中仅对 Flux 选择「仍要打开」。Windows 版未使用发布者证书签名，可用 PowerShell 的 `Get-FileHash .\Flux-Windows-x64.zip` 核对下载文件。
 

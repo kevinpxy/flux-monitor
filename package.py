@@ -20,7 +20,7 @@ with tempfile.TemporaryDirectory() as tmp:
         resources = package/'Contents/Resources'
         info = package/'Contents/Info.plist'
         props = plistlib.loads(info.read_bytes())
-        props.update(CFBundleIdentifier='local.flux.traffic',CFBundleName='Flux',CFBundleDisplayName='Flux',CFBundleIconFile='Flux.icns',CFBundleVersion='0.2.0',CFBundleShortVersionString='0.2.0')
+        props.update(CFBundleIdentifier='local.flux.traffic',CFBundleName='Flux',CFBundleDisplayName='Flux',CFBundleIconFile='Flux.icns',CFBundleVersion='0.2.1',CFBundleShortVersionString='0.2.1')
         info.write_bytes(plistlib.dumps(props))
         shutil.copy('Flux.icns',resources)
         for name in ['LICENSE','LICENSES.chromium.html']:
