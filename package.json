@@ -14,12 +14,12 @@
   },
   "name": "flux-monitor",
   "productName": "Flux",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "main": "main.cjs",
   "scripts": {
     "build": "cargo build --locked --release --target wasm32-unknown-unknown && node -e \"require('fs').copyFileSync('target/wasm32-unknown-unknown/release/flux_meter.wasm','flux_meter.wasm')\" && esbuild app.jsx --bundle --minify --jsx=automatic --outfile=app.js",
     "start": "electron .",
-    "test": "cargo test --locked"
+    "test": "node attribution.test.cjs && cargo test --locked"
   },
   "devDependencies": {
     "electron": "40.10.3"

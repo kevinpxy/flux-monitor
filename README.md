@@ -2,7 +2,7 @@
   <img src="./docs/icon.png" alt="Flux" width="104">
   <h1>Flux</h1>
   <p>按应用和小时查看 Clash / Mihomo 代理流量，追踪峰值时段的目标域名。</p>
-  <img alt="版本" src="https://img.shields.io/badge/版本-0.2.1-ca4b26">
+  <img alt="版本" src="https://img.shields.io/badge/版本-0.2.2-ca4b26">
   <img alt="平台" src="https://img.shields.io/badge/平台-macOS%20%7C%20Windows-398d7b">
   <img alt="计量" src="https://img.shields.io/badge/Rust-WebAssembly-ca4b26">
   <img alt="协议" src="https://img.shields.io/badge/License-MIT-398d7b">
@@ -19,10 +19,10 @@
 
 | 系统 | 下载 | 使用方法 |
 | --- | --- | --- |
-| macOS · Apple Silicon | [Flux-macOS-arm64.zip](https://github.com/kevinpxy/flux-monitor/releases/download/v0.2.1/Flux-macOS-arm64.zip) | 解压，将 Flux.app 拖到「应用程序」后启动。已在 Apple Silicon 上验证。 |
-| Windows · x64 | [Flux-Windows-x64.zip](https://github.com/kevinpxy/flux-monitor/releases/download/v0.2.1/Flux-Windows-x64.zip) | 完整解压后打开 Flux.exe。已做跨平台打包和路径单测，尚未在 Windows 实机验证。 |
+| macOS · Apple Silicon | [Flux-macOS-arm64.zip](https://github.com/kevinpxy/flux-monitor/releases/download/v0.2.2/Flux-macOS-arm64.zip) | 解压，将 Flux.app 拖到「应用程序」后启动。已在 Apple Silicon 上验证。 |
+| Windows · x64 | [Flux-Windows-x64.zip](https://github.com/kevinpxy/flux-monitor/releases/download/v0.2.2/Flux-Windows-x64.zip) | 完整解压后打开 Flux.exe。已做跨平台打包和路径单测，尚未在 Windows 实机验证。 |
 
-[全部版本](https://github.com/kevinpxy/flux-monitor/releases) · [SHA-256 校验清单](https://github.com/kevinpxy/flux-monitor/releases/download/v0.2.1/SHA256SUMS.txt)
+[全部版本](https://github.com/kevinpxy/flux-monitor/releases) · [SHA-256 校验清单](https://github.com/kevinpxy/flux-monitor/releases/download/v0.2.2/SHA256SUMS.txt)
 
 macOS 版为本地签名，未经 Apple 公证。请先用 `shasum -a 256 Flux-macOS-arm64.zip` 对照校验清单。确认来源可信后，如系统拦截未识别开发者，在「系统设置 → 隐私与安全性」中仅对 Flux 选择「仍要打开」。Windows 版未使用发布者证书签名，可用 PowerShell 的 `Get-FileHash .\Flux-Windows-x64.zip` 核对下载文件。
 
@@ -116,7 +116,8 @@ docs/screenshots/      实机截图
 
 ## 统计口径与隐私
 
-- 首次采样只建立基线。只统计采集期间的代理连接，排除直连和拒绝等连接。进程信息缺失时归入「未知应用」。
+- 首次采样只建立基线。只统计采集期间的代理连接，排除直连和拒绝等连接。进程信息缺失时，macOS 会尝试按本机回环 TCP 端口查找进程。无法识别进程或检测到已知代理时，按服务域名推断并标注「域名推断」，其余保留为「未知应用」。
+- v0.2.2 首次启动会按域名一次性归类历史「未知应用」流量。历史记录没有端口信息，无法还原原始进程。同日、同小时、同域名、同分类的上传和下载字节数分别累加。
 - 两次快照之间结束的短连接、连接尾部和断线期间可能漏计。按本机采样时刻归入小时，超过 10 秒的断档重新建立基线。流量单位按十进制换算。
 - 关闭窗口停止采集。未采集时段的零值不能证明没有用量。界面展示 14 天，数据库不会自动清理。
 - 历史记录在 macOS 的 `~/Library/Application Support/Flux/usage.sqlite` 或 Windows 的 `%APPDATA%\Flux\usage.sqlite`。如需清空，退出 Flux 后移走该文件。不要公开分享原始数据库。

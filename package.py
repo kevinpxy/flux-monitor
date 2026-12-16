@@ -20,7 +20,7 @@ with tempfile.TemporaryDirectory() as tmp:
         resources = package/'Contents/Resources'
         info = package/'Contents/Info.plist'
         props = plistlib.loads(info.read_bytes())
-        props.update(CFBundleIdentifier='local.flux.traffic',CFBundleName='Flux',CFBundleDisplayName='Flux',CFBundleIconFile='Flux.icns',CFBundleVersion='0.2.1',CFBundleShortVersionString='0.2.1')
+        props.update(CFBundleIdentifier='local.flux.traffic',CFBundleName='Flux',CFBundleDisplayName='Flux',CFBundleIconFile='Flux.icns',CFBundleVersion='0.2.2',CFBundleShortVersionString='0.2.2')
         info.write_bytes(plistlib.dumps(props))
         shutil.copy('Flux.icns',resources)
         for name in ['LICENSE','LICENSES.chromium.html']:
@@ -34,7 +34,7 @@ with tempfile.TemporaryDirectory() as tmp:
     (resources/'default_app.asar').unlink()
     app = resources/'app'
     app.mkdir()
-    for name in 'app.js flux_meter.wasm index.html main.cjs preload.cjs package.json Flux.png style.css fusion.css themes.css LICENSE'.split():
+    for name in 'app.js flux_meter.wasm index.html main.cjs attribution.cjs preload.cjs package.json Flux.png style.css fusion.css themes.css LICENSE'.split():
         shutil.copy(name,app)
     if mac:
         subprocess.run(['codesign','--force','--deep','--sign','-',package],check=True)

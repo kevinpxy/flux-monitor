@@ -69,6 +69,8 @@ else app.whenReady().then(()=>{
  app.setName('Flux')
  const db=new DatabaseSync(path.join(app.getPath('userData'),'usage.sqlite'))
  db.exec('CREATE TABLE IF NOT EXISTS usage(day TEXT,h INTEGER,app TEXT,host TEXT,up INTEGER,down INTEGER,PRIMARY KEY(day,h,app,host))')
+ const {attribute,migrate}=require('./attribution.cjs')
+ migrate(db)
  const add=db.prepare('INSERT INTO usage VALUES(?,?,?,?,?,?) ON CONFLICT DO UPDATE SET up=up+excluded.up,down=down+excluded.down')
  const rust=new WebAssembly.Instance(new WebAssembly.Module(fs.readFileSync(path.join(__dirname,'flux_meter.wasm')))).exports
  let on=true,previous=0,mode=null,warning='',epoch=0
@@ -95,6 +97,8 @@ else app.whenReady().then(()=>{
  if(snapshot.connections!=null&&!Array.isArray(snapshot.connections))throw Error('连接列表异常')
  const now=new Date(),seconds=(now.getTime()-previous)/1000
  if(!previous||seconds>10)sample(null)
+ await attribute(snapshot.connections||[])
+ if(generation!==epoch)return
  const entries=sample(snapshot.connections||[])
  if(generation!==epoch)return
  previous=now.getTime()
