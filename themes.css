@@ -1,0 +1,54 @@
+.fusion:not(.dark){
+ --bg:#faf9f5;--panel:#fffefa;--line:#e8e4da;--ink:#26251f;--muted:#746f66;--accent:#ca4b26;--green:#32886b;--shade:#5d5a50;--light:#f0eee7;--soft:#fcece1;--shadow:none;
+ --s0:#eeece5;--s1:#fce2c9;--s2:#fcb17f;--s3:#f98752;--s4:#ea5126;--s5:#ad3118;
+ --download:#df562e;--upload-tone:#398d7b;--one:#d84b25;--two:#fb9558;--three:#eab440;--four:#439886;--five:#999369;--six:#bb8450;--seven:#91867e;--eight:#855741;--rest:#ded9cf;
+ --label-bg:#f7f5ef;--paper-contrast:#fffefa;--weekbar:#f38b58
+}
+.fusion.dark{
+ --bg:#0e1117;--panel:#171b23;--light:#202630;--ink:#f2f5f9;--muted:#a1adc0;--line:#2a303b;--accent:#51e0c1;--green:#51e0c1;--soft:#173431;--shade:#c1cad7;--shadow:none;
+ --s0:#262e39;--s1:#204a49;--s2:#227468;--s3:#2ca38d;--s4:#48d5b8;--s5:#9bfde0;
+ --download:#51e0c1;--upload-tone:#a096ff;--one:#51e0c1;--two:#9785ff;--three:#62bafb;--four:#f4b865;--five:#d986a7;--six:#f48676;--seven:#8ea4bc;--eight:#bc91e3;--rest:#485367;
+ --label-bg:#1c222c;--paper-contrast:#0e1917;--weekbar:#378b7c
+}
+.fusion.dark header{background:#12161d}
+.fusion .table .labels{background:var(--label-bg)}
+.fusion .detail{--upload:var(--upload-tone)}
+.fusion .split span:first-child svg{color:var(--download)}
+.fusion .split span+span svg{color:var(--upload-tone)}
+.fusion .needle i{border-color:var(--panel);box-shadow:0 0 0 4px color-mix(in srgb,var(--tone) 17%,transparent)}
+.fusion .tip{background:#382b25;color:#fffefa}
+.fusion.dark .tip{background:#cef7ed;color:#112822}
+.fusion .proxy [data-slot=switch][data-state=checked]{background:var(--accent)}
+.fusion [data-slot=switch-thumb][data-state=checked]{background:var(--paper-contrast)}
+.fusion .pulse{color:var(--paper-contrast)}
+.fusion .week button.chosenDay{background:var(--accent);color:var(--paper-contrast)}
+.fusion .week .chosenDay i i{background:var(--paper-contrast)}
+.fusion .week button:not(.chosenDay) i i{background:var(--weekbar)}
+.fusion.dark .week .chosenDay i{background:#153e3944}
+.fusion.dark .seg .active{background:#2b423f}
+.fusion.dark .bars button.selected:before{background:transparent}
+.fusion.dark .bars .selected>div{box-shadow:0 0 16px #51e0c122}
+.fusion.dark .bars strong{color:var(--accent);background:var(--soft)}
+.fusion .palette{display:flex;align-items:center;gap:2px;padding:3px;background:var(--light);border-radius:10px}
+.fusion .palette button{gap:6px;font-weight:540;border-radius:7px;padding:6px 10px;font-size:12px;line-height:16px;color:var(--shade)}
+.fusion .palette button[aria-pressed=true]{color:var(--accent);background:var(--panel);box-shadow:0 1px 4px #0001}
+.fusion.dark .palette button[aria-pressed=true]{background:#2b423f}
+.fusion .palette i{width:8px;height:8px;border-radius:50%}
+.fusion .palette button:first-child i{background:#41ccad}
+.fusion .palette button:last-child i{background:#e86639}
+.fusion .palette button:hover{color:var(--accent)}
+.fusion .cell span{color:var(--panel)}
+@media(min-width:661px) and (max-width:1100px){.fusion nav{gap:12px;margin-left:0}.fusion header .bounds{gap:14px}.fusion .proxy .mode{display:none}.fusion .palette button{padding-inline:7px}}
+@media(max-width:850px){.fusion .palette span{display:none}.fusion .palette button{padding-inline:8px}.fusion .palette i{width:6px;height:6px}.fusion .proxy{gap:8px}.fusion header .bounds{gap:6px}.fusion nav{gap:2px}.fusion nav button{font-size:12px;padding-inline:4px}}
+@media(max-width:715px) and (min-width:661px){.fusion nav svg{display:none}}
+@media(max-width:660px){.fusion .palette{margin-top:0}.fusion .palette button{padding:5px 8px}}
+@media(max-width:390px){.fusion .palette button{padding-inline:6px}.fusion .proxy button{gap:6px}.fusion .proxy{font-size:12px}}
+.processName{display:block;min-width:0;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;text-align:left}
+.serviceIcon{display:inline-grid;place-items:center;flex:none;background:linear-gradient(145deg,color-mix(in srgb,var(--tile) 77%,white),var(--tile));border-radius:23%;color:white;transform:scale(.82);box-shadow:inset 0 1px 1px #fff5,0 1px 2px #0002}
+.usage .flexName,.heatRow>button:first-child{min-width:0;padding-right:10px;overflow:hidden}
+.rank div,.identity .row,.identity .row>div,.legend,.legend button,.snapshot .row,.snapshot .row>div{min-width:0}
+.legend{grid-template-columns:minmax(0,1fr)}.legend b,.legend i,.rank strong,.rate{flex:none}
+.identity h2 .processName{font:inherit;color:inherit}
+.highlight .flexName,.snapshot .row{max-width:27%}
+.hostHint,.snapshot p,.host span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:660px){.highlight .flexName,.snapshot .row{max-width:55%}}

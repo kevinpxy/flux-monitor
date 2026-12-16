@@ -1,0 +1,8 @@
+node_modules/
+target/
+dist/
+app.js
+flux_meter.wasm
+*.sqlite*
+.DS_Store
+.env*
